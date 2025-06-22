@@ -1,170 +1,1142 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-	<meta name="generator" content="Hugo 0.80.0" />
-        <meta charset="UTF-8">
-<meta http-equiv="X-UA-Compatible" content="ie=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<meta name="author" content="Mohammed Tayeh ">
-<meta name="description" content="Site Reliability Engineering (DevOps Engineer)" />
-<meta name="keywords" content="tayeh, Mohammed Tayeh" />
-<meta name="robots" content="noodp" />
-<meta name="theme-color" content="" />
-<link rel="canonical" href="https://tayeh.me/" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Engineer - Terminal Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1XPWRCJ5NQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  gtag('config', 'G-1XPWRCJ5NQ');
-</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2909878942998418"
-     crossorigin="anonymous"></script>
+        :root {
+            --bg-color: #0a0e27;
+            --terminal-bg: #1a1e3a;
+            --text-color: #00ff88;
+            --prompt-color: #ff79c6;
+            --comment-color: #6272a4;
+            --keyword-color: #50fa7b;
+            --string-color: #f1fa8c;
+            --function-color: #bd93f9;
+            --selection-bg: #44475a;
+            --border-color: #282a36;
+            --error-color: #ff5555;
+            --info-color: #8be9fd;
+            --warning-color: #ffb86c;
+        }
 
-    <title>
-        
-            Hi! I&#39;m Mohammed Tayeh 😄  — Site Reliability Engineering (DevOps Engineer) 
-        
-    </title>
+        body {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: default;
+        }
 
+        ::selection {
+            background-color: var(--selection-bg);
+            color: var(--text-color);
+        }
 
+        /* Terminal Container */
+        .terminal-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            background-color: var(--terminal-bg);
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/css/flag-icon.min.css" rel="stylesheet"
-    type="text/css">
+        /* Terminal Header */
+        .terminal-header {
+            background-color: #282a36;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
 
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
 
+        .terminal-button:hover {
+            opacity: 0.8;
+        }
 
-<link rel="stylesheet" href="/main.f689dc56b9999a2a00143dd7de85be2983b831b46ccfe143481bb16d3bd1451b.css">
+        .terminal-button.red { 
+            background-color: #ff5555; 
+            box-shadow: 0 0 5px rgba(255, 85, 85, 0.5);
+        }
+        .terminal-button.yellow { 
+            background-color: #ffb86c; 
+            box-shadow: 0 0 5px rgba(255, 184, 108, 0.5);
+        }
+        .terminal-button.green { 
+            background-color: #50fa7b; 
+            box-shadow: 0 0 5px rgba(80, 250, 123, 0.5);
+        }
 
+        .terminal-title {
+            flex: 1;
+            text-align: center;
+            color: var(--comment-color);
+            font-size: 0.9rem;
+        }
 
+        /* Terminal Body */
+        .terminal-body {
+            padding: 2rem;
+            min-height: calc(100vh - 200px);
+            overflow-y: auto;
+            position: relative;
+        }
 
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="">
-    <link rel="shortcut icon" href="/favicon.ico">
-    <meta name="msapplication-TileColor" content="">
+        /* ASCII Art Header */
+        .ascii-art {
+            color: var(--keyword-color);
+            font-size: 0.8rem;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            white-space: pre;
+            overflow-x: auto;
+            opacity: 0;
+            animation: glitchIn 1s forwards;
+        }
 
+        @keyframes glitchIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.9);
+                filter: blur(3px);
+            }
+            20% {
+                opacity: 1;
+                transform: scale(1.1);
+                filter: blur(0);
+            }
+            40% {
+                transform: scale(0.95) skewX(2deg);
+            }
+            60% {
+                transform: scale(1.05) skewX(-2deg);
+            }
+            80% {
+                transform: scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0);
+            }
+        }
 
-<meta itemprop="name" content="Hi! I&#39;m Mohammed Tayeh 😄">
-<meta itemprop="description" content="Mohammed Tayeh Blog">
+        /* Command Line */
+        .command-line {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
 
-<meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:image" content="https://tayeh.me"/>
+        .prompt {
+            color: var(--prompt-color);
+            margin-right: 0.5rem;
+            user-select: none;
+        }
 
-<meta name="twitter:title" content="Hi! I&#39;m Mohammed Tayeh 😄"/>
-<meta name="twitter:description" content="Mohammed Tayeh Blog"/>
+        .command {
+            color: var(--text-color);
+            position: relative;
+        }
 
+        .command::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 20px;
+            background-color: var(--text-color);
+            animation: blink 1s infinite;
+        }
 
+        .command.no-cursor::after {
+            display: none;
+        }
 
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
 
-    <meta property="og:title" content="Hi! I&#39;m Mohammed Tayeh 😄" />
-<meta property="og:description" content="Mohammed Tayeh Blog" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://tayeh.me/" />
-<meta property="og:image" content="https://tayeh.me"/>
-<meta property="og:updated_time" content="2022-02-06T17:31:50+02:00" /><meta property="og:site_name" content="Hi! I&#39;m Mohammed Tayeh 😄" />
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(10px); 
+                filter: blur(5px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
 
+        /* Glow effect for links */
+        a {
+            position: relative;
+            transition: all 0.3s ease;
+        }
 
+        a:hover {
+            text-shadow: 0 0 8px currentColor;
+        }
 
+        /* Output Sections */
+        .output {
+            margin: 1rem 0 2rem 0;
+            padding-left: 1rem;
+            border-left: 2px solid var(--border-color);
+            animation: fadeIn 0.5s forwards;
+            animation-delay: 0.2s;
+            opacity: 0;
+            position: relative;
+        }
 
+        .output::before {
+            content: '';
+            position: absolute;
+            left: -2px;
+            top: 0;
+            width: 2px;
+            height: 0;
+            background: var(--keyword-color);
+            animation: borderGrow 0.5s ease forwards;
+            animation-delay: 0.3s;
+        }
 
+        @keyframes borderGrow {
+            to { height: 100%; }
+        }
 
+        .output-header {
+            color: var(--function-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
 
+        .output-content {
+            color: var(--text-color);
+        }
 
-<link rel="alternate" type="application/rss+xml" href="https://tayeh.me/index.xml" title="Hi! I'm Mohammed Tayeh 😄" />
+        /* Nav menu enhanced */
+        .nav-menu {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background-color: var(--terminal-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 1rem;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
 
+        .nav-menu h3 {
+            color: var(--keyword-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
 
+        .nav-menu a {
+            display: block;
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.25rem 0;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
 
+        .nav-menu a:hover {
+            color: var(--function-color);
+            padding-left: 0.5rem;
+        }
 
+        /* Section Styles */
+        .section {
+            margin: 3rem 0;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
 
+        .section-title {
+            color: var(--keyword-color);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
 
+        .section-title::before {
+            content: '>';
+            color: var(--prompt-color);
+        }
 
-    </head>
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
 
-    
-    <body class="">
+        .info-card {
+            background-color: rgba(68, 71, 90, 0.3);
+            padding: 1rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
 
-    
-        <div class="container">
-            <header class="header">
-    <span class="header__inner">
-        <a href="/" style="text-decoration: none;">
-    <div class="logo">
-        
-            <span class="logo__mark">></span>
-            <span class="logo__text">$ cd ~</span>
-            <span class="logo__cursor" style=
-                  "
-                   
-                   ">
-            </span>
-        
-    </div>
-</a>
+        .info-card:hover {
+            border-color: var(--keyword-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.1);
+        }
 
+        .info-card h3 {
+            color: var(--function-color);
+            margin-bottom: 0.5rem;
+        }
 
-        <span class="header__right">
-            
-                <nav class="menu">
-    <ul class="menu__inner"><li><a href="/about/">~/about</a></li><li><a href="/posts">~/posts</a></li><li><a href="/uses">~/uses</a></li>
-    </ul>
-</nav>
+        .info-card p {
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
 
-                <span class="menu-trigger">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                        <path d="M0 0h24v24H0z" fill="none"/>
-                        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
-                    </svg>
-                </span>
-            
-                <span class="theme-toggle not-selectable"><svg class="theme-toggler" width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-   <path d="M22 41C32.4934 41 41 32.4934 41 22C41 11.5066 32.4934 3 22
-   3C11.5066 3 3 11.5066 3 22C3 32.4934 11.5066 41 22 41ZM7 22C7
-   13.7157 13.7157 7 22 7V37C13.7157 37 7 30.2843 7 22Z"/>
- </svg></span>
-        </span>
-    </span>
-</header>
+        /* Skills Table */
+        .skills-table {
+            width: 100%;
+            margin: 1rem 0;
+        }
 
+        .skills-table td {
+            padding: 0.5rem;
+            vertical-align: top;
+        }
 
-            <div class="content">
-                
-    <main aria-role="main">
-        <div>
-            
+        .skills-table td:first-child {
+            color: var(--function-color);
+            width: 200px;
+        }
 
-            <h1>Hi! I&#39;m Mohammed Tayeh 😄</h1>
+        .skill-items {
+            color: var(--string-color);
+        }
 
-            
-    <p>Site Reliability Engineering (DevOps Engineer)</p>
-                <div>
-                    &nbsp; <a href="mailto:info@tayeh.me" target="_blank" rel="noopener" title="Email"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a> &nbsp;&nbsp; <a href="https://github.com/Tayeh" target="_blank" rel="noopener" title="Github"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a> &nbsp;&nbsp; <a href="https://gitlab.com/Tayeh" target="_blank" rel="noopener" title="Gitlab"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94z"></path></svg></a> &nbsp;&nbsp; <a href="https://hub.docker.com/u/tayeh" target="_blank" rel="noopener" title="Docker"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.82 17.275c-.684 0-1.304-.56-1.304-1.24s.56-1.243 1.305-1.243c.748 0 1.31.56 1.31 1.242s-.622 1.24-1.305 1.24zm16.012-6.763c-.135-.992-.75-1.8-1.56-2.42l-.315-.25-.254.31c-.494.56-.69 1.553-.63 2.295.06.562.24 1.12.554 1.554-.254.13-.568.25-.81.377-.57.187-1.124.25-1.68.25H.097l-.06.37c-.12 1.182.06 2.42.562 3.54l.244.435v.06c1.5 2.483 4.17 3.6 7.078 3.6 5.594 0 10.182-2.42 12.357-7.633 1.425.062 2.864-.31 3.54-1.676l.18-.31-.3-.187c-.81-.494-1.92-.56-2.85-.31l-.018.002zm-8.008-.992h-2.428v2.42h2.43V9.518l-.002.003zm0-3.043h-2.428v2.42h2.43V6.48l-.002-.003zm0-3.104h-2.428v2.42h2.43v-2.42h-.002zm2.97 6.147H13.38v2.42h2.42V9.518l-.007.003zm-8.998 0H4.383v2.42h2.422V9.518l-.01.003zm3.03 0h-2.4v2.42H9.84V9.518l-.015.003zm-6.03 0H1.4v2.42h2.428V9.518l-.03.003zm6.03-3.043h-2.4v2.42H9.84V6.48l-.015-.003zm-3.045 0H4.387v2.42H6.8V6.48l-.016-.003z"/></svg></a> &nbsp;&nbsp; <a href="https://twitter.com/Tayeh94" target="_blank" rel="noopener" title="Twitter"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a> &nbsp;&nbsp; <a href="https://www.linkedin.com/in/mtayeh/" target="_blank" rel="noopener" title="Linkedin"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a> &nbsp;&nbsp; <a href="https://facebook.com/m.tayeh94" target="_blank" rel="noopener" title="Facebook"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a> &nbsp;
-                </div>
+        /* Skill items hover effect */
+        .skills-table tr {
+            transition: all 0.3s ease;
+        }
+
+        .skills-table tr:hover {
+            background: rgba(68, 71, 90, 0.2);
+            transform: translateX(5px);
+        }
+
+        /* Experience Timeline */
+        .experience-item {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .experience-item::before {
+            content: '◉';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--keyword-color);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .company {
+            color: var(--function-color);
+            font-weight: 600;
+        }
+
+        .duration {
+            color: var(--comment-color);
+            font-size: 0.9rem;
+        }
+
+        .role {
+            color: var(--string-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-details {
+            color: var(--text-color);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        /* Certifications */
+        .cert-list {
+            list-style: none;
+        }
+
+        .cert-item {
+            margin: 1rem 0;
+            padding: 0.75rem;
+            background-color: rgba(68, 71, 90, 0.3);
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .cert-item:hover {
+            border-color: var(--keyword-color);
+            transform: translateX(5px);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .cert-name {
+            color: var(--function-color);
+            font-weight: 600;
+        }
+
+        .cert-details {
+            color: var(--comment-color);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Contact */
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-item {
+            margin: 0.75rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-label {
+            color: var(--function-color);
+            width: 100px;
+        }
+
+        .contact-value {
+            color: var(--string-color);
+        }
+
+        .contact-value a {
+            color: var(--string-color);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-value a:hover {
+            color: var(--keyword-color);
+            text-decoration: underline;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            color: var(--comment-color);
+        }
+
+        .loading::after {
+            content: '...';
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { content: '.'; }
+            33% { content: '..'; }
+            66% { content: '...'; }
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--terminal-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--keyword-color);
+            color: var(--bg-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Matrix Theme */
+        [data-theme="matrix"] {
+            --bg-color: #000000;
+            --terminal-bg: #0a0a0a;
+            --text-color: #00ff00;
+            --prompt-color: #00ff00;
+            --comment-color: #008800;
+            --keyword-color: #00ff00;
+            --string-color: #00cc00;
+            --function-color: #00ff00;
+            --info-color: #00ff00;
+        }
+
+        /* Retro Theme */
+        [data-theme="retro"] {
+            --bg-color: #000000;
+            --terminal-bg: #111111;
+            --text-color: #00ff00;
+            --prompt-color: #ffaa00;
+            --comment-color: #666666;
+            --keyword-color: #00ffff;
+            --string-color: #ffff00;
+            --function-color: #ff00ff;
+            --info-color: #00ffff;
+        }
+
+        /* Projects Section */
+        .project-container {
+            margin-top: 1rem;
+        }
+
+        .project-item {
+            margin: 1rem 0;
+            padding: 1rem;
+            background-color: rgba(68, 71, 90, 0.3);
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .project-item:hover {
+            border-color: var(--keyword-color);
+            transform: translateX(5px);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-name {
+            color: var(--function-color);
+            font-weight: 600;
+        }
+
+        .project-status {
+            color: var(--keyword-color);
+            font-size: 0.9rem;
+        }
+
+        .project-details {
+            color: var(--text-color);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .project-details a {
+            color: var(--info-color);
+            text-decoration: none;
+        }
+
+        .project-details a:hover {
+            text-decoration: underline;
+        }
+
+        /* Achievements Log */
+        .log-entries {
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .log-entry {
+            margin: 0.5rem 0;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .log-timestamp {
+            color: var(--comment-color);
+            font-size: 0.85rem;
+        }
+
+        .log-level {
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-align: center;
+            width: 80px;
+        }
+
+        .log-level.info {
+            background-color: rgba(139, 233, 253, 0.2);
+            color: var(--info-color);
+        }
+
+        .log-level.success {
+            background-color: rgba(80, 250, 123, 0.2);
+            color: var(--keyword-color);
+        }
+
+        .log-level.warning {
+            background-color: rgba(255, 184, 108, 0.2);
+            color: var(--warning-color);
+        }
+
+        .log-message {
+            color: var(--text-color);
+        }
+
+        /* Loading Bar */
+        .loading-bar {
+            width: 100%;
+            height: 4px;
+            background-color: var(--border-color);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background-color: var(--keyword-color);
+            animation: loading-animation 2s ease-out forwards;
+        }
+
+        @keyframes loading-animation {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .terminal-container {
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .terminal-body {
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .ascii-art {
+                font-size: 0.6rem;
+            }
+
+            .experience-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body data-theme="default">
+    <div class="terminal-container">
+        <div class="terminal-header">
+            <div class="terminal-button red"></div>
+            <div class="terminal-button yellow"></div>
+            <div class="terminal-button green"></div>
+            <div class="terminal-title">devops@portfolio:~</div>
         </div>
-    </main>
+        
+        <div class="terminal-body">
+            <pre class="ascii-art">
+    ____             ____             
+   / __ \___ _   __/ __ \____  _____
+  / / / / _ \ | / / / / / __ \/ ___/
+ / /_/ /  __/ |/ / /_/ / /_/ (__  ) 
+/_____/\___/|___/\____/ .___/____/  
+                     /_/             
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+            </pre>
 
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
             </div>
 
+            <div class="command-line">
+                <span class="prompt">$</span>
+                <span class="command no-cursor">whoami</span>
+            </div>
             
-                <footer class="footer">
-    
-    
-</footer>
+            <div class="output">
+                <div class="output-header"># DevOps Engineer Profile</div>
+                <div class="output-content">
+                    <p>Name: Mohammed Ali Tayeh</p>
+                    <p>Role: Senior DevOps Engineer</p>
+                    <p>Location: Giza, Egypt</p>
+                    <p>Specialization: Cloud Infrastructure, CI/CD, Kubernetes, Automation</p>
+                    <p>Website: tayeh.me</p>
+                </div>
+            </div>
 
+            <div class="command-line" style="animation-delay: 1s;">
+                <span class="prompt">$</span>
+                <span class="command no-cursor">cat about.md</span>
+            </div>
+
+            <div class="section" id="about" style="animation-delay: 1.8s;">
+                <h2 class="section-title">About Me</h2>
+                <p>Seasoned DevOps Engineer with 8+ years of experience architecting and managing cloud infrastructure at scale. 
+                I've led critical infrastructure projects for organizations, consistently delivering 
+                99.9%+ uptime while reducing costs and deployment times. My expertise spans multi-cloud environments (AWS, GCP, Alibaba), 
+                container orchestration, and building robust CI/CD pipelines. I'm passionate about automation, infrastructure as code, 
+                and mentoring the next generation of DevOps engineers. Currently focused on cloud-native transformations and GitOps practices.</p>
+            </div>
+
+            <div class="command-line" style="animation-delay: 1.5s;">
+                <span class="prompt">$</span>
+                <span class="command no-cursor">ls -la /var/log/experience/</span>
+            </div>
+
+            <div class="section" id="experience" style="animation-delay: 1.7s;">
+                <h2 class="section-title">Work Experience</h2>
+                
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <span class="company">Dreams.sa</span>
+                        <span class="duration">[Aug 2019 - Present]</span>
+                    </div>
+                    <div class="role">Senior DevOps Engineer (Part-time)</div>
+                    <div class="experience-details">
+                        → Architected multi-cloud environments (AWS/DigitalOcean/Alibaba) serving 500K+ users<br>
+                        → Reduced deployment time by 85% through GitOps and automated CI/CD pipelines<br>
+                        → Led migration of monolithic applications to microservices architecture on K8s<br>
+                        → Achieved 99.94% uptime across production services with zero-downtime deployments<br>
+                        → Built comprehensive monitoring stack (Prometheus/Grafana) with custom alerting<br>
+                        → Notable projects: Arabs Stock (1M+ daily transactions), My Table, Dreams SMS<br>
+                        → Saved $4K/month through infrastructure optimization and auto-scaling
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <span class="company">Startappz</span>
+                        <span class="duration">[Aug 2022 - Jul 2024]</span>
+                    </div>
+                    <div class="role">Senior DevOps Engineer</div>
+                    <div class="experience-details">
+                        → Designed and implemented highly available infrastructure<br>
+                        → Automated 95% of deployment processes using Bitbucket Pipelines and Ansible<br>
+                        → Built disaster recovery solution with DRBD achieving RPO < 5 minutes<br>
+                        → Containerized legacy applications reducing resource usage by 40%<br>
+                        → Technologies: RHEL, Kubernetes, Podman, Ansible, Python, AWS, DRBD<br>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <span class="company">Nokia</span>
+                        <span class="duration">[Dec 2021 - Aug 2022]</span>
+                    </div>
+                    <div class="role">DevOps Engineer, R&D Engineer</div>
+                    <div class="experience-details">
+                        → Conducted research and development for Nokia cloud software.
+                        → Technologies: Python, Kubernetes, Podman, Ansible.
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <span class="company">United Nations (UNICC)</span>
+                        <span class="duration">[Mar 2021 - Nov 2021]</span>
+                    </div>
+                    <div class="role">AWS Cloud Administrator</div>
+                    <div class="experience-details">
+                        → Managed critical infrastructure for UN agencies worldwide<br>
+                        → Ensured compliance with UN security standards and data sovereignty requirements<br>
+                        → Automated infrastructure provisioning reducing deployment time from days to hours
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <span class="company">Orange Palestine</span>
+                        <span class="duration">[Feb 2017 - Jul 2019]</span>
+                    </div>
+                    <div class="role">Lead Linux Systems Engineer</div>
+                    <div class="experience-details">
+                        → Managed infrastructure supporting 150K+ IPTV subscribers with 99.8% availability<br>
+                        → Reduced system downtime by 60% through proactive monitoring and automation<br>
+                        → Built automated backup systems reducing recovery time from hours to minutes<br>
+                    </div>
+                </div>
+            </div>
+
+            <div class="command-line" style="animation-delay: 2s;">
+                <span class="prompt">$</span>
+                <span class="command no-cursor">skills --list</span>
+            </div>
+
+            <div class="section" id="skills" style="animation-delay: 2.2s;">
+                <h2 class="section-title">Technical Skills</h2>
+                <table class="skills-table">
+                    <tr>
+                        <td>Cloud Platforms:</td>
+                        <td class="skill-items">AWS, GCP, Alibaba Cloud, DigitalOcean</td>
+                    </tr>
+                    <tr>
+                        <td>Containers:</td>
+                        <td class="skill-items">Docker, Kubernetes, Podman, Helm, OpenShift</td>
+                    </tr>
+                    <tr>
+                        <td>CI/CD:</td>
+                        <td class="skill-items">Jenkins, GitLab CI, GitHub Actions, Bitbucket Pipeline</td>
+                    </tr>
+                    <tr>
+                        <td>IaC:</td>
+                        <td class="skill-items">Terraform, Ansible, Vagrant</td>
+                    </tr>
+                    <tr>
+                        <td>Monitoring:</td>
+                        <td class="skill-items">Prometheus, Grafana, Loki, ELK Stack</td>
+                    </tr>
+                    <tr>
+                        <td>Languages:</td>
+                        <td class="skill-items">Python, Bash, Java, Go, PHP (Laravel)</td>
+                    </tr>
+                    <tr>
+                        <td>Databases:</td>
+                        <td class="skill-items">MySQL, PostgreSQL, MongoDB, Redis</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="command-line" style="animation-delay: 2.5s;">
+                <span class="prompt">$</span>
+                <span class="command no-cursor">curl https://api.credly.com/v1/certifications</span>
+            </div>
+
+            <div class="section" id="certifications" style="animation-delay: 2.7s;">
+                <h2 class="section-title">Certifications</h2>
+                <ul class="cert-list">
+                     <a href="https://www.credly.com/badges/6cc29124-da92-492b-b63b-ad70c772ae8f/public_url" target="_blank" class="cert-item">
+                        <div class="cert-name">[RHCSA] Red Hat Certified System Administrator</div>
+                        <div class="cert-details">Red Hat | Valid until June 2028</div>
+                    </a>
+                    <a href="https://www.credly.com/badges/d562199f-58cd-497b-88b0-ddd72bef1128/public_url" target="_blank" class="cert-item">
+                        <div class="cert-name">[CKA] Certified Kubernetes Administrator</div>
+                        <div class="cert-details">The Linux Foundation | Valid until July 2025</div>
+                    </a>
+                    <a href="https://www.credly.com/badges/d562199f-58cd-497b-88b0-ddd72bef1128/public_url" target="_blank" class="cert-item">
+                        <div class="cert-name">[GitHub] GitHub Foundations</div>
+                        <div class="cert-details">GitHub | Valid until November 2027</div>
+                    </a>
+                    <a href="https://www.credly.com/badges/c7bae584-13c6-4f2e-b79c-febdbe3897eb/public_url" target="_blank" class="cert-item">
+                        <div class="cert-name">[AWS] Solutions Architect - Associate</div>
+                        <div class="cert-details">Amazon Web Services | Valid until Sep 2024</div>
+                    </a>
+                    <a href="https://www.credly.com/badges/eda0f3d4-335b-48a8-a8ff-cf74cdb807aa/public_url" target="_blank" class="cert-item">
+                        <div class="cert-name">[AWS] Cloud Practitioner</div>
+                        <div class="cert-details">Amazon Web Services | Valid until Sep 2024</div>
+                    </a>
+                    <a href="https://www.credly.com/users/mohammed-ali-tayeh" target="_blank" class="cert-item">
+                        <div class="cert-name">[LFCS] Linux Foundation Certified System Administrator</div>
+                        <div class="cert-details">Linux Foundation | Achieved Oct 2018 - Expired Oct 2021</div>
+                    </a>
+                </ul>
+            </div>
             
+
+            <div class="command-line" style="animation-delay: 3s;">
+                <span class="prompt">$</span>
+                <span class="command no-cursor">echo $CONTACT_INFO</span>
+            </div>
+
+            <div class="section" id="contact" style="animation-delay: 3.2s;">
+                <h2 class="section-title">Contact Information</h2>
+                <ul class="contact-list">
+                    <li class="contact-item" style="position: relative;">
+                        <span class="contact-label">Email:</span>
+                        <span class="contact-value"><a href="mailto:info@tayeh.me">info@tayeh.me</a></span>
+                        <button class="copy-btn" onclick="copyToClipboard('info@tayeh.me', this)">copy</button>
+                    </li>
+                    <li class="contact-item" style="position: relative;">
+                        <span class="contact-label">Phone:</span>
+                        <span class="contact-value">+20 122 290 1249</span>
+                        <button class="copy-btn" onclick="copyToClipboard('+201222901249', this)">copy</button>
+                    </li>
+                    <li class="contact-item" style="position: relative;">
+                        <span class="contact-label">Website:</span>
+                        <span class="contact-value"><a href="https://tayeh.me" target="_blank">tayeh.me</a></span>
+                        <button class="copy-btn" onclick="copyToClipboard('https://tayeh.me', this)">copy</button>
+                    </li>
+                    <li class="contact-item" style="position: relative;">
+                        <span class="contact-label">LinkedIn:</span>
+                        <span class="contact-value"><a href="https://www.linkedin.com/in/mtayeh/" target="_blank">linkedin.com/in/mtayeh</a></span>
+                        <button class="copy-btn" onclick="copyToClipboard('https://www.linkedin.com/in/mtayeh/', this)">copy</button>
+                    </li>
+                    <li class="contact-item" style="position: relative;">
+                        <span class="contact-label">GitHub:</span>
+                        <span class="contact-value"><a href="https://github.com/tayeh" target="_blank">github.com/tayeh</a></span>
+                        <button class="copy-btn" onclick="copyToClipboard('https://github.com/tayeh', this)">copy</button>
+                    </li>
+                    <li class="contact-item" style="position: relative;">
+                        <span class="contact-label">Credly:</span>
+                        <span class="contact-value"><a href="https://www.credly.com/users/tayeh" target="_blank">credly.com/users/tayeh</a></span>
+                        <button class="copy-btn" onclick="copyToClipboard('https://www.credly.com/users/tayeh', this)">copy</button>
+                    </li>
+                    <li class="contact-item" style="position: relative;">
+                        <span class="contact-label">Location:</span>
+                        <span class="contact-value">Giza, Egypt</span>
+                        <button class="copy-btn" onclick="copyToClipboard('Giza, Egypt', this)">copy</button>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="command-line" style="animation-delay: 3.5s;">
+                <span class="prompt">$</span>
+                <span class="command no-cursor">docker ps --filter "label=project"</span>
+            </div>
+
+            <div class="section" id="projects" style="animation-delay: 3.7s;">
+                <h2 class="section-title">Recent Projects</h2>
+                <div class="project-container">
+                    
+                    <div class="project-item">
+                        <div class="project-header">
+                            <span class="project-name">[Infrastructure] Arabsstock</span>
+                            <span class="project-status">PRODUCTION</span>
+                        </div>
+                        <div class="project-details">
+                            → Built highly available trading platform infrastructure<br>
+                            → Achieved 99.94% uptime with auto-scaling capabilities, zero downtime deployment<br>
+                            → Implemented GitOps with ArgoCD for 20+ daily deployments<br>
+                            → Stack: AWS, Kubernetes, GitHub Action, ArgoCd, Prometheus<br>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="project-header">
+                            <span class="project-name">[Infrastructure] mytable</span>
+                            <span class="project-status">PRODUCTION</span>
+                        </div>
+                        <div class="project-details">
+                            → Restaurant management system with cloud infrastructure<br>
+                            → Implemented CI/CD pipeline with zero-downtime deployments<br>
+                            → Stack: AWS EC2/RDS, GitLab CI, Laravel<br>
+                            → Reduced deployment time by 85%
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-header">
+                            <span class="project-name">[Infrastructure] dreams sms</span>
+                            <span class="project-status">PRODUCTION</span>
+                        </div>
+                        <div class="project-details">
+                            → High-throughput SMS gateway processing 5M+ messages daily<br>
+                            → Built with queue-based architecture for reliable message delivery<br>
+                            → Implemented rate limiting and carrier load balancing<br>
+                            → Stack: Alibaba Cloud, K8s, Redis, RDS<br>
+                            → 99.8% message delivery rate with real-time monitoring
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="project-header">
+                            <span class="project-name">[Security] ikev2-vpn-control-panel</span>
+                            <span class="project-status">ACTIVE</span>
+                        </div>
+                        <div class="project-details">
+                            → Built VPN server management control panel<br>
+                            → Automated VPN server provisioning and user management<br>
+                            → Stack: Python, StrongSwan, API Development<br>
+                            → Managing 50+ VPN endpoints
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="command-line" style="animation-delay: 4s;">
+                <span class="prompt">$</span>
+                <span class="command no-cursor">tail -f /var/log/achievements.log</span>
+            </div>
+
+            <div class="section" id="achievements" style="animation-delay: 4.2s;">
+                <h2 class="section-title">Key Achievements</h2>
+                <div class="log-entries">
+                    <div class="log-entry">
+                        <span class="log-timestamp">[2025-06-20]</span>
+                        <span class="log-level warning">COST_SAVE</span>
+                        <span class="log-message">Optimized cloud infrastructure, reducing costs by 40%</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-timestamp">[2025-06-10]</span>
+                        <span class="log-level info">SECURITY</span>
+                        <span class="log-message">Implemented zero-trust security model across infrastructure</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-timestamp">[2025-05-25]</span>
+                        <span class="log-level success">AUTOMATION</span>
+                        <span class="log-message">Reduced deployment time from hours to 10 minutes</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-timestamp">[2025-04-15]</span>
+                        <span class="log-level success">COMMUNITY</span>
+                        <span class="log-message">Contributed to multiple github repo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="command-line" style="animation-delay: 4.5s;">
+                <span class="prompt">$</span>
+                <span class="command">_</span>
+            </div>
         </div>
+    </div>
 
-        
+    <!-- Navigation Menu -->
+    <div class="nav-menu">
+        <h3>$ quick_nav</h3>
+        <a href="#about">~/about</a>
+        <a href="#experience">~/experience</a>
+        <a href="#skills">~/skills</a>
+        <a href="#certifications">~/certifications</a>
+        <a href="#projects">~/projects</a>
+        <a href="#achievements">~/achievements</a>
+        <a href="#contact">~/contact</a>
+    </div>
 
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="cycleTheme()">
+        $ theme --next
+    </button>
 
+    <script>
+        // Theme management
+        const themes = ['default', 'matrix', 'retro'];
+        let currentThemeIndex = 0;
 
-<script type="text/javascript" src="/bundle.min.599099f1f14b78b657d524b28e10e0c5098e7cd46e9c7aed73d577068a276c3ff1bb234cbf29cb313333e83cf411727b43157c91ce5b809e2ffc81664614608e.js" integrity="sha512-WZCZ8fFLeLZX1SSyjhDgxQmOfNRunHrtc9V3BoonbD/xuyNMvynLMTMz6Dz0EXJ7QxV8kc5bgJ4v/IFmRhRgjg=="></script>
+        function cycleTheme() {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            document.body.setAttribute('data-theme', themes[currentThemeIndex]);
+            localStorage.setItem('terminal-theme', themes[currentThemeIndex]);
+        }
 
+        // Load saved theme
+        const savedTheme = localStorage.getItem('terminal-theme');
+        if (savedTheme && themes.includes(savedTheme)) {
+            currentThemeIndex = themes.indexOf(savedTheme);
+            document.body.setAttribute('data-theme', savedTheme);
+        }
 
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
 
-    </body>
+        // Terminal button actions
+        document.querySelector('.terminal-button.red').addEventListener('click', () => {
+            if (confirm('Exit terminal?')) {
+                window.close();
+            }
+        });
+
+        document.querySelector('.terminal-button.yellow').addEventListener('click', () => {
+            const container = document.querySelector('.terminal-container');
+            container.style.transform = 'scale(0.9)';
+            container.style.filter = 'brightness(0.8)';
+            setTimeout(() => {
+                container.style.transform = 'scale(1)';
+                container.style.filter = 'brightness(1)';
+            }, 300);
+        });
+
+        document.querySelector('.terminal-button.green').addEventListener('click', () => {
+            document.documentElement.requestFullscreen();
+        });
+
+        // Add typing effect for commands
+        const commands = document.querySelectorAll('.command');
+        commands.forEach((cmd, index) => {
+            if (!cmd.classList.contains('no-cursor')) {
+                const text = cmd.textContent;
+                cmd.textContent = '';
+                cmd.style.animationDelay = `${index * 0.5}s`;
+                
+                setTimeout(() => {
+                    let i = 0;
+                    const typeInterval = setInterval(() => {
+                        if (i < text.length) {
+                            cmd.textContent += text[i];
+                            i++;
+                        } else {
+                            clearInterval(typeInterval);
+                        }
+                    }, 120); // Increased from 50ms to 120ms for slower typing
+                }, index * 500);
+            }
+        });
+
+        // Copy to clipboard function
+        function copyToClipboard(text, button) {
+            navigator.clipboard.writeText(text).then(() => {
+                button.textContent = 'copied!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.textContent = 'copy';
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
 </html>
